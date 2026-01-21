@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.nodejs
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      # Ensure you have a .env file in backend/ or pass GOOGLE_API_KEY here
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - debugger-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5176:5176"
+    environment:
+      - VITE_API_URL=http://localhost:8002
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/backend # Prevent backend folder from being mounted into frontend if not needed, or just let it be. 'backend' is in root, but frontend is also root.
+      # Actually, since frontend is root, it includes backend directory. Dockerfile.frontend copies . .
+      # We might want to .dockerignore backend in root for frontend build context if possible, or just ignore it in volume.
+    depends_on:
+      - backend
+    networks:
+      - debugger-net
+
+networks:
+  debugger-net:
+    driver: bridge

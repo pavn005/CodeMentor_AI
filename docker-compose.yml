@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # Debugger Project
+  # ==========================================
+  debugger-backend:
+    build:
+      context: ./Debugger/Debuuger-ai/debugger-ai/backend
+      dockerfile: Dockerfile.nodejs
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./Debugger/Debuuger-ai/debugger-ai/backend:/app
+      - /app/node_modules
+
+  debugger-frontend:
+    build:
+      context: ./Debugger/Debuuger-ai/debugger-ai
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5176:5176"
+    environment:
+      - VITE_API_URL=${DEBUGGER_API_URL}
+    volumes:
+      - ./Debugger/Debuuger-ai/debugger-ai:/app
+      - /app/node_modules
+    depends_on:
+      - debugger-backend
+
+  # ==========================================
+  # Leetcode Project
+  # ==========================================
+  leetcode-frontend:
+    build:
+      context: ./Leetcode/leetcode-ai-assistant/leetcode-ai
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_GEMINI_API_KEY=${GOOGLE_API_KEY}
+
+  # ==========================================
+  # Pair-programmer Project
+  # ==========================================
+  pair-backend:
+    build:
+      context: ./Pair-programmer/Pair_Programmer/backend
+      dockerfile: Dockerfile.python
+    ports:
+      - "8015:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./Pair-programmer/Pair_Programmer/backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8003 --reload
+
+  pair-frontend:
+    build:
+      context: ./Pair-programmer/Pair_Programmer/frontend
+      dockerfile: Dockerfile.react
+    ports:
+      - "3015:3000"
+    environment:
+      - REACT_APP_API_URL=${PAIR_API_URL}
+      - WDS_SOCKET_PORT=3015
+      - WDS_SOCKET_HOST=localhost
+    volumes:
+      - ./Pair-programmer/Pair_Programmer/frontend/src:/app/src
+      - /app/node_modules
+    depends_on:
+      - pair-backend
+    stdin_open: true
+    tty: true
+
+  # ==========================================
+  # Project-builder Project
+  # ==========================================
+  project-builder-backend:
+    build:
+      context: ./Project-builder/ai-guided-project-builder/CodeAware-project-builder-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8020:8001"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./Project-builder/ai-guided-project-builder/CodeAware-project-builder-backend:/app
+    command: uvicorn app:app --host 0.0.0.0 --port 8001 --reload
+
+  project-builder-frontend:
+    build:
+      context: ./Project-builder/ai-guided-project-builder/CodeAware-Project-Builder
+      dockerfile: Dockerfile
+    ports:
+      - "5177:5177"
+    environment:
+      - VITE_API_URL=${PROJECT_BUILDER_API_URL}
+    depends_on:
+      - project-builder-backend
+    volumes:
+      - ./Project-builder/ai-guided-project-builder/CodeAware-Project-Builder:/app
+      - /app/node_modules

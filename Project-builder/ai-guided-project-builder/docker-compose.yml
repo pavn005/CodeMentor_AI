@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./CodeAware-project-builder-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8020:8001"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      - ./CodeAware-project-builder-backend:/app
+    command: uvicorn app:app --host 0.0.0.0 --port 8001 --reload
+
+  frontend:
+    build:
+      context: ./CodeAware-Project-Builder
+      dockerfile: Dockerfile
+    ports:
+      - "5177:5177"
+    environment:
+      - VITE_API_URL=http://localhost:8020
+    depends_on:
+      - backend
+    volumes:
+      - ./CodeAware-Project-Builder:/app
+      - /app/node_modules
