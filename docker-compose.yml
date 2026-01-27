@@ -105,3 +105,15 @@ services:
     volumes:
       - ./Project-builder/ai-guided-project-builder/CodeAware-Project-Builder:/app
       - /app/node_modules
+
+
+  commonui-frontend:
+    build:
+      context: ./CommonUI/frontend
+      dockerfile: Dockerfile.react
+    ports:
+      - "5174:5173"
+    volumes:
+      - ./CommonUI/frontend:/app
+      - /app/node_modules
+

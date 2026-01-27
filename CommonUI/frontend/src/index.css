@@ -1,0 +1,135 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg, /* 👈 clockwise tilt */
+    
+    /* First blue region */
+    #dbeafe 0%,
+    #bfdbfe 22%,
+
+    /* Middle white region */
+    #f8fbff 40%,
+    #ffffff 50%,
+    #f8fbff 60%,
+
+    /* Final blue region */
+    #e0f2fe 78%,
+    #bae6fd 100%
+  );
+  color: #1e293b;
+}
+
+.page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 64px 24px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.hero h1 {
+  font-size: 3.1rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #1e3a8a;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  max-width: 840px;
+  margin: 10px auto;
+  line-height: 1.75;
+  color: #475569;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-bottom: 100px;
+}
+
+
+.card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 34px;
+  box-shadow: 0 16px 40px rgba(30, 58, 138, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(30, 58, 138, 0.18);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: #1e40af;
+}
+
+.card p {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 26px;
+}
+
+.explore {
+  text-decoration: none;
+  font-weight: 500;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.explore span {
+  transition: transform 0.25s ease;
+}
+
+.explore:hover span {
+  transform: translateX(8px);
+}
+
+.footer {
+  text-align: center;
+  border-top: 1px solid #dbeafe;
+  padding-top: 28px;
+  color: #475569;
+}
+
+.footer-quote {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #64748b;
+}
