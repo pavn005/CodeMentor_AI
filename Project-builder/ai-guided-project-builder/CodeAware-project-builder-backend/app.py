@@ -10,7 +10,7 @@ logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # Google API key for Gemini (read from environment)
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "AIzaSyB8BIwuiXAHAtY0AuC3fcO896xfiGoQ5rs")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 
 # Import servicesa
 from services.project.project_service import ProjectService
