@@ -2,7 +2,7 @@ import axios from 'axios';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize the Gemini API with the provided key
-const GOOGLE_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "AIzaSyB8BIwuiXAHAtY0AuC3fcO896xfiGoQ5rs";
+const GOOGLE_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
 const genAI = new GoogleGenerativeAI(GOOGLE_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
