@@ -350,24 +350,6 @@ Contributions are welcome!
 4. Push the branch.
 5. Open a Pull Request.
 
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
-
-**Aditya D**
-
-Computer Science Engineer
-
-- 📧 Email: adityadivakar1705@gmail.com
-
----
-
 # ⭐ Support
 
 If you found this project helpful, consider giving it a ⭐ on GitHub.
